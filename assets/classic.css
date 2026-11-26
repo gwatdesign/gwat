@@ -1,0 +1,151 @@
+/* ============================================================
+   گوات · «نسخه‌ی خطی» — classic manuscript theme
+   Ivory paper, ink, gold leaf, lapis and the red of Balochi
+   needlework (سوزن‌دوزی). Loaded after style.css on every page.
+   ============================================================ */
+:root{
+  --bg:#f1e7d0; --bg-2:#e8dbbd; --card:#faf4e6; --card-2:#f4ead4;
+  --line:#5a3d1a26; --line-2:#9a6b1f66;
+  --gold:#9a6b1f; --gold-hi:#b8862e; --gold-lo:#6b4a16;
+  --ivory:#221a12; --dim:#221a12bf; --mute:#221a1285;
+  --ink:#221a12; --lapis:#1f3a5c; --crimson:#8e2a1f; --paper:#f1e7d0;
+  --display:"Paykan","Yekan Bakh",Tahoma,sans-serif;
+  --stitch:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'><rect width='48' height='22' fill='%23221a12'/><path d='M0 11 L6 3 L12 11 L6 19Z' fill='%238e2a1f'/><path d='M24 11 L30 3 L36 11 L30 19Z' fill='%23b8862e'/><path d='M12 11 L18 6 L24 11 L18 16Z' fill='%231f3a5c'/><path d='M36 11 L42 6 L48 11 L42 16Z' fill='%23efe3c6'/><circle cx='6' cy='11' r='1.6' fill='%23efe3c6'/><circle cx='30' cy='11' r='1.6' fill='%23221a12'/><path d='M0 1.5h48M0 20.5h48' stroke='%23b8862e' stroke-width='1' stroke-dasharray='2 2'/></svg>");
+  color-scheme:light;
+}
+body{background:
+   radial-gradient(1200px 700px at 85% -10%,#fff8e6 0%,transparent 60%),
+   radial-gradient(900px 600px at 0% 110%,#e3d2ab 0%,transparent 60%),
+   var(--bg);color:var(--ink);font-size:16px}
+body::after{opacity:.10;mix-blend-mode:multiply}
+::selection{background:var(--crimson);color:#fff}
+/* page frame — like the ruled border (جدول) of a manuscript page */
+body::before{content:"";position:fixed;inset:10px;z-index:80;pointer-events:none;border:1px solid #9a6b1f55;
+  box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px #9a6b1f40}
+@media (max-width:640px){body::before{inset:6px}}
+.orb,#cur,#cur-r,#sparks{display:none!important}
+h1,h2,h3{color:var(--ink)}
+
+/* loader + curtains */
+#loader{background:var(--bg)}
+#loader .cnt{color:var(--mute)}
+#curtain i{background:var(--bg-2)!important}
+#langCurtain{background:var(--bg)!important}
+#prog{background:linear-gradient(90deg,var(--crimson),var(--gold-hi))!important}
+
+/* ornaments */
+.stitch{height:22px;background:var(--stitch) repeat-x center/auto 22px;border-block:1px solid #9a6b1f55}
+.eyebrow{color:var(--crimson);font-weight:700;letter-spacing:.02em}
+.eyebrow::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+
+/* nav */
+.nav{background:#f6eedbe6!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)!important;box-shadow:0 1px 0 #fff8 inset,0 6px 0 -5px #9a6b1f55!important}
+.nav a.l{color:var(--dim)!important}
+.nav a.l:hover,.nav a.l[aria-current]{color:var(--crimson)!important}
+.brand b,.foot .fbrand b{color:var(--ink)!important}
+.menu-btn,.lang{color:var(--ink)!important;border-color:var(--line-2)!important;background:transparent!important}
+.sheet{background:var(--bg)!important}
+.sheet a{color:var(--ink)!important}
+.sheet a[aria-current]{color:var(--crimson)!important}
+
+/* buttons */
+.beam{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important;border-radius:4px!important;box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px #22191255!important;font-weight:700}
+.beam::before,.beam::after{display:none!important}
+.beam:hover{background:var(--ink)!important;color:var(--bg)!important}
+.beam.solid{background:var(--ink)!important;color:#f4e6c4!important;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px #b8862e!important}
+.beam.solid:hover{background:var(--crimson)!important;box-shadow:inset 0 0 0 3px var(--crimson),inset 0 0 0 4px #f4e6c4!important}
+
+/* page head — an illuminated heading (سرلوح) */
+.phead{background:none!important;text-align:center;padding-top:clamp(120px,16vh,160px)!important;padding-bottom:30px!important}
+.phead::before{display:none!important}
+.phead .wrap{max-width:860px}
+.phead h1{position:relative;display:inline-block;padding:18px 54px;font-size:clamp(30px,4.4vw,50px)!important;line-height:1.5;color:var(--ink);
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#9a6b1f,#e0b862,#9a6b1f) border-box;border:2px solid transparent;border-radius:999px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px #9a6b1f66}
+.phead h1::before,.phead h1::after{content:"";position:absolute;top:50%;width:16px;height:16px;background:var(--crimson);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+.phead h1::before{right:-34px}.phead h1::after{left:-34px}
+.phead p{color:var(--dim)!important;margin-inline:auto;max-width:60ch}
+.crumbs{color:var(--mute)!important;margin-bottom:22px}
+.crumbs a{color:var(--crimson)!important}
+.phead .hero2{text-align:right}
+.phead .hero2 h1{display:block;border-radius:6px}
+
+/* section heads */
+.shead h2{color:var(--ink)}
+.shead p,.more{color:var(--dim)!important}
+.more{color:var(--crimson)!important}
+
+/* cards: double gold rule, paper fill, corner lozenges */
+.glass{background:var(--card)!important;border:1px solid #9a6b1f73!important;border-radius:6px!important;
+  box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px #9a6b1f40,0 18px 40px -28px #5a3d1a99!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--ink)}
+.glass::before{display:none!important}
+.glass:not(.cta)::after{content:""!important;position:absolute;inset:auto auto 12px 12px;width:8px;height:8px;background:var(--crimson)!important;transform:rotate(45deg);opacity:1!important;border:0!important;border-radius:0!important;pointer-events:none}
+.glass p,.case p{color:var(--dim)}
+.num{color:var(--crimson)!important;font-weight:700}
+.did li{color:var(--dim)}
+.did li::before{background:var(--gold)!important;border-radius:0!important;transform:rotate(45deg)}
+.chips span,.chips label{background:transparent!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;border-radius:3px!important}
+.chips input:checked+label{background:var(--ink)!important;color:#f4e6c4!important}
+.stats b,.stats3d b{color:var(--crimson)!important;font-family:var(--display)}
+.stats span,.stats3d span{color:var(--mute)!important}
+
+/* mockups */
+.browser{background:#fff!important;border:1px solid #9a6b1f66!important;border-radius:6px!important;box-shadow:0 24px 50px -24px #5a3d1aa6!important}
+.browser .bar{background:#efe2c4!important;border-bottom:1px solid var(--line-2)!important}
+.browser .bar span{color:var(--mute)!important}
+.browser .bar i{background:#c9b27e!important}
+.phone{border-color:var(--ink)!important;background:var(--ink)!important}
+.thumbs button,.thumbs a,.thumbs img{border-color:var(--line-2)!important;border-radius:4px!important}
+
+/* graphic gallery */
+.filters button{background:transparent!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;border-radius:3px!important}
+.filters button[aria-pressed="true"],.filters button.on{background:var(--ink)!important;color:#f4e6c4!important;border-color:var(--ink)!important}
+.masonry a,.masonry figure,.masonry button{border-radius:4px!important;border:1px solid #9a6b1f66!important;background:var(--card)!important;padding:6px;box-shadow:0 16px 30px -22px #5a3d1aa6}
+.masonry img{border-radius:2px!important}
+.masonry span,.masonry figcaption{color:var(--ink)!important}
+.note{color:var(--mute)!important}
+.lb{background:#1a140ef2!important}
+
+/* about */
+.name-card .big{color:var(--crimson)!important}
+.name-card .pron{color:var(--mute)!important}
+.sw span{color:var(--ink)!important}.sw code{color:var(--mute)!important}
+.sw i{border:1px solid var(--line-2);border-radius:4px!important}
+.type small{color:var(--mute)!important}
+.type .spec{color:var(--ink)!important}
+.lock{background:var(--ink)!important;border-radius:6px!important}
+.lock b{color:#f4e6c4!important}
+.lock.light{background:var(--card)!important;border:1px solid var(--line-2)}
+.lock.light b{color:var(--ink)!important}
+.step{border-color:var(--line-2)!important}
+.step .n{color:var(--crimson)!important}
+.step p{color:var(--dim)!important}
+.parts *{border-color:var(--line-2)}
+
+/* contact */
+.chan>div{border-color:var(--line-2)!important;background:var(--card)!important}
+.chan span{color:var(--mute)!important}.chan b{color:var(--ink)!important}
+.chan button{color:var(--crimson)!important;border-color:var(--line-2)!important;background:transparent!important}
+.facts b{color:var(--crimson)!important}.facts span{color:var(--mute)!important}
+form label,.lbl{color:var(--dim)!important}
+input,textarea{background:#fffaf0!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;border-radius:4px!important}
+input::placeholder,textarea::placeholder{color:var(--mute)!important}
+
+/* bands, reviews, footer */
+.ctaband{background:var(--ink)!important;color:#f4e6c4!important;box-shadow:inset 0 0 0 6px var(--ink),inset 0 0 0 7px #b8862e!important}
+.ctaband h2{color:#f4e6c4!important}.ctaband .eyebrow{color:#e0b862!important}
+.ctaband .beam.solid{background:#f4e6c4!important;color:var(--ink)!important;box-shadow:inset 0 0 0 3px #f4e6c4,inset 0 0 0 4px var(--crimson)!important}
+.rv-card blockquote{color:var(--ink)!important}
+.rv-card .qm{fill:var(--crimson)!important}
+.rv-card .av{background:var(--crimson)!important;color:#fff!important}
+.rv-card small,.rv-card .pj{color:var(--mute)!important}
+footer{background:var(--bg-2)!important;border-top:0!important;position:relative;padding-top:38px!important}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:22px;background:var(--stitch) repeat-x center/auto 22px}
+.foot nav a,.foot .copy,.foot .fbrand em{color:var(--dim)!important}
+.foot nav a:hover{color:var(--crimson)!important}
+#toast{background:var(--ink)!important;color:#f4e6c4!important}
+.nav-in{background:#faf4e6ee!important;border:1px solid #9a6b1f66!important;box-shadow:inset 0 0 0 3px #faf4e6,inset 0 0 0 4px #9a6b1f33,0 10px 30px -18px #5a3d1a88!important}
+.nav-in a,.nav-in .l{color:var(--ink)!important}
+.nav .beam{padding-block:6px!important}
+.phead .ph-gl,.phead canvas{display:none!important}
+#stmt em{font-style:normal;color:var(--crimson)}
+.stats3d .med.in{transform:none!important;margin:0!important}
