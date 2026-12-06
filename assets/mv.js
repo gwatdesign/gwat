@@ -96,7 +96,7 @@ function loader(done){const ld=$('#ld');if(!ld){done();return}
 load().then(S=>{
   render(S);splitWords();reveals();counters();accordions();sayings();menu();cursor();
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-  if(window.MVGL){MVGL($('#gl'),{scale:1});const c2=$('#gl2');if(c2)MVGL(c2,{scale:.8,quality:.5})}
+  if(window.MVGL){MVGL($('#gl'),{scale:innerWidth<760?.84:1});const c2=$('#gl2');if(c2)MVGL(c2,{scale:.8,quality:.5})}
   loader(()=>document.documentElement.classList.add('ready'));
 });
 })();
